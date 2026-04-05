@@ -729,7 +729,7 @@ input::placeholder, textarea::placeholder { color: rgba(138,184,170,0.4); }
 // เปลี่ยน URL นี้ให้ตรงกับ Backend ที่ deploy
 const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:3001/api'
-  : 'https://nt-service-backend-production.up.railway.app'; // ← เปลี่ยนตรงนี้หลัง deploy
+  : 'https://nt-service-backend-production.up.railway.app/api'; // ← เปลี่ยนตรงนี้หลัง deploy
 
 // ─── STATE ───────────────────────────────────────────────
 let selectedTime = null;
