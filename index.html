@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NT Service สาย2 | จองคิวออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,200;0,400;0,700;0,900;1,200&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal: #0ec19d;
+  --teal-dark: #0a9a7e;
+  --teal-glow: rgba(14,193,157,0.25);
+  --orange: #ff5a1f;
+  --orange-dark: #e04400;
+  --orange-glow: rgba(255,90,31,0.3);
+  --navy: #0d1b2a;
+  --navy2: #132233;
+  --card: #162d42;
+  --card2: #1a3350;
+  --text: #e8f4f0;
+  --text-muted: #8ab8aa;
+  --border: rgba(14,193,157,0.2);
+  --success: #22c55e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Kanit', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ──────── BACKGROUND ──────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(14,193,157,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(255,90,31,0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(14,193,157,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,193,157,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ──────── LAYOUT ──────── */
+.wrap { position: relative; z-index: 1; }
+
+/* ──────── HEADER ──────── */
+header {
+  padding: 60px 20px 50px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 200px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+}
+
+.logo-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 30px var(--teal-glow), inset 0 0 20px rgba(14,193,157,0.1);
+  margin-bottom: 24px;
+  animation: pulse-ring 3s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.logo-ring img {
+  width: 80px; height: 80px;
+  object-fit: contain;
+}
+
+@keyframes pulse-ring {
+  0%,100% { box-shadow: 0 0 30px var(--teal-glow), inset 0 0 20px rgba(14,193,157,0.1); }
+  50% { box-shadow: 0 0 50px rgba(14,193,157,0.4), inset 0 0 30px rgba(14,193,157,0.15); }
+}
+
+.brand {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.brand .accent { color: var(--teal); }
+.brand .sub {
+  display: block;
+  font-size: 0.38em;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.badges {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 0.8em;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.badge span { color: var(--teal); margin-right: 5px; }
+
+/* ──────── NAV TABS ──────── */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 30px 20px 0;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 12px 28px;
+  border-radius: 8px 8px 0 0;
+  font-family: 'Kanit', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tab-btn:hover { color: var(--teal); }
+
+.tab-btn.active {
+  background: var(--card);
+  border-color: var(--border);
+  border-bottom-color: var(--card);
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* ──────── PANEL ──────── */
+.panel {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.section {
+  display: none;
+  animation: fadeUp 0.4s ease;
+}
+.section.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ──────── CARD ──────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title .icon {
+  width: 32px; height: 32px;
+  background: var(--teal-glow);
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 1rem;
+}
+
+/* ──────── FORM ──────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-grid .full { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+label {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Kanit', sans-serif;
+  font-size: 0.95rem;
+  padding: 12px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-glow);
+}
+
+select option { background: var(--navy2); }
+textarea { resize: vertical; min-height: 80px; }
+
+input::placeholder, textarea::placeholder { color: rgba(138,184,170,0.4); }
+
+/* ──────── SLOTS ──────── */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.slot {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--navy2);
+  font-size: 0.9rem;
+  font-family: 'Space Mono', monospace;
+}
+
+.slot:hover:not(.taken) {
+  border-color: var(--teal);
+  background: var(--teal-glow);
+  color: var(--teal);
+}
+
+.slot.selected {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--navy);
+  font-weight: 700;
+  box-shadow: 0 0 16px var(--teal-glow);
+}
+
+.slot.taken {
+  opacity: 0.3;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.slot-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-family: 'Kanit', sans-serif;
+  font-weight: 300;
+}
+.slot.selected .slot-label { color: var(--navy); }
+.slot.taken .slot-label { display: none; }
+
+/* ──────── SUBMIT ──────── */
+.btn-submit {
+  width: 100%;
+  padding: 18px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px var(--orange-glow);
+  margin-top: 8px;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--orange-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px var(--orange-glow);
+}
+
+.btn-submit:disabled {
+  opacity: 0.5; cursor: not-allowed; transform: none;
+}
+
+/* ──────── INFO BOXES ──────── */
+.info-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(14,193,157,0.08);
+}
+.info-row:last-child { border-bottom: none; }
+.info-icon { font-size: 1.2rem; width: 24px; flex-shrink: 0; }
+.info-text { font-size: 0.95rem; line-height: 1.5; }
+.info-text strong { color: var(--teal); }
+
+.highlight-box {
+  background: var(--teal-glow);
+  border: 1px solid rgba(14,193,157,0.3);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.highlight-box .num {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--teal);
+  font-family: 'Space Mono', monospace;
+}
+.highlight-box .label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* ──────── STEP INDICATOR ──────── */
+.steps {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 20px; left: 20px; right: 20px;
+  height: 1px;
+  background: var(--border);
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.step-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--navy2);
+  display: grid; place-items: center;
+  margin: 0 auto 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.3s;
+  position: relative; z-index: 1;
+}
+
+.step.done .step-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--navy);
+  box-shadow: 0 0 12px var(--teal-glow);
+}
+
+.step.active .step-dot {
+  border-color: var(--teal);
+  color: var(--teal);
+  box-shadow: 0 0 12px var(--teal-glow);
+}
+
+.step-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.step.active .step-label,
+.step.done .step-label { color: var(--teal); }
+
+/* ──────── TOAST ──────── */
+#toast {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 24px;
+  max-width: 320px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 100;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast.success { border-color: var(--success); color: var(--success); }
+#toast.error { border-color: var(--orange); color: var(--orange); }
+
+/* ──────── SUCCESS STATE ──────── */
+.success-box {
+  text-align: center;
+  padding: 40px 20px;
+  display: none;
+}
+.success-box.show { display: block; animation: fadeUp 0.5s ease; }
+
+.success-check {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(34,197,94,0.15);
+  border: 2px solid var(--success);
+  display: grid; place-items: center;
+  margin: 0 auto 24px;
+  font-size: 2.5rem;
+  box-shadow: 0 0 30px rgba(34,197,94,0.2);
+}
+
+.booking-ref {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-glow);
+  border: 1px solid rgba(14,193,157,0.3);
+  border-radius: 12px;
+  padding: 16px 32px;
+  display: inline-block;
+  margin: 16px 0;
+  letter-spacing: 3px;
+}
+
+.btn-new {
+  margin-top: 24px;
+  padding: 12px 32px;
+  background: transparent;
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  border-radius: 10px;
+  font-family: 'Kanit', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-new:hover { background: var(--teal-glow); }
+
+/* ──────── PHONE LINK ──────── */
+.phone-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.phone-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.phone-card .num {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+.phone-card .lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ──────── RESPONSIVE ──────── */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .phone-cards { grid-template-columns: 1fr; }
+  .card { padding: 22px 18px; }
+  .tabs { padding: 20px 10px 0; }
+  .tab-btn { padding: 10px 16px; font-size: 0.9rem; }
+  .slots-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+
+<body>
+<div class="grid-bg"></div>
+
+<div class="wrap">
+
+<!-- ──────── HEADER ──────── -->
+<header>
+  <div class="logo-ring">
+    <img src="NT.png" alt="NT Service" onerror="this.style.display='none'; this.parentElement.innerHTML='🔧'">
+  </div>
+  <h1 class="brand">
+    NT<span class="accent"> Service</span>
+    <span class="sub">อู่ช่างตี๋ สาย 2</span>
+  </h1>
+  <div class="badges">
+    <div class="badge"><span>✦</span> จ.–ส. 09:00–18:00</div>
+    <div class="badge"><span>✦</span> ปิดวันอาทิตย์</div>
+    <div class="badge"><span>✦</span> มีระบบจองออนไลน์</div>
+  </div>
+</header>
+
+<!-- ──────── TABS ──────── -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('book')">🛠 จองคิว</button>
+  <button class="tab-btn" onclick="switchTab('info')">ℹ️ ข้อมูล</button>
+</div>
+
+<!-- ──────── PANEL ──────── -->
+<div class="panel">
+
+  <!-- ░░░ BOOKING SECTION ░░░ -->
+  <div id="sec-book" class="section active" style="padding-top:28px;">
+
+    <!-- Step indicator -->
+    <div class="steps">
+      <div class="step active" id="step1">
+        <div class="step-dot">1</div>
+        <div class="step-label">ข้อมูลรถ</div>
+      </div>
+      <div class="step" id="step2">
+        <div class="step-dot">2</div>
+        <div class="step-label">เลือกเวลา</div>
+      </div>
+      <div class="step" id="step3">
+        <div class="step-dot">3</div>
+        <div class="step-label">ยืนยัน</div>
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <div class="card" id="form-card">
+      <div class="card-title"><div class="icon">🚗</div> ข้อมูลการจอง</div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>ชื่อ–นามสกุล *</label>
+          <input type="text" id="f-name" placeholder="เช่น สมชาย ใจดี">
+        </div>
+        <div class="field">
+          <label>เบอร์โทรศัพท์ *</label>
+          <input type="tel" id="f-phone" placeholder="08x-xxx-xxxx">
+        </div>
+        <div class="field">
+          <label>ทะเบียนรถ *</label>
+          <input type="text" id="f-plate" placeholder="เช่น กข 1234">
+        </div>
+        <div class="field">
+          <label>ยี่ห้อรถ</label>
+          <input type="text" id="f-brand" placeholder="เช่น Toyota, Honda">
+        </div>
+        <div class="field full">
+          <label>ประเภทงาน *</label>
+          <select id="f-service">
+            <option value="">เลือกประเภทงาน…</option>
+            <option>เปลี่ยนถ่ายน้ำมันเครื่อง</option>
+            <option>ตรวจเช็คระบบเบรก</option>
+            <option>ซ่อมระบบเครื่องยนต์</option>
+            <option>เปลี่ยนยาง / ลมยาง</option>
+            <option>ตรวจเช็คระบบไฟฟ้า</option>
+            <option>เปลี่ยนอะไหล่ทั่วไป</option>
+            <option>ซ่อมช่วงล่าง</option>
+            <option>ล้างแอร์ / น้ำยาแอร์</option>
+            <option>ตรวจเช็คตามระยะ</option>
+            <option>อื่นๆ (ระบุในหมายเหตุ)</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>วันที่ต้องการนัด *</label>
+          <input type="date" id="f-date" onchange="loadSlots()">
+        </div>
+
+        <div class="field full" id="slot-area" style="display:none;">
+          <label>เลือกเวลา *</label>
+          <div class="slots-grid" id="slots"></div>
+        </div>
+
+        <div class="field full">
+          <label>อาการ / หมายเหตุเพิ่มเติม</label>
+          <textarea id="f-desc" placeholder="อธิบายอาการหรือปัญหาที่พบ…"></textarea>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitBooking()" id="btn-sub">
+        ยืนยันการจองคิว →
+      </button>
+    </div>
+
+    <!-- Success state -->
+    <div class="success-box" id="success-box">
+      <div class="success-check">✓</div>
+      <h2 style="font-size:1.6rem; margin-bottom:8px;">จองคิวสำเร็จ!</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem;">หมายเลขการจองของคุณ</p>
+      <div class="booking-ref" id="booking-ref">NT-0000</div>
+      <p id="booking-detail" style="color:var(--text-muted); font-size:0.88rem; margin-top:8px;"></p>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:16px;">
+        📞 หากต้องการแก้ไข: 081-381-1247
+      </p>
+      <button class="btn-new" onclick="resetForm()">+ จองคิวใหม่</button>
+    </div>
+
+  </div>
+
+  <!-- ░░░ INFO SECTION ░░░ -->
+  <div id="sec-info" class="section" style="padding-top:28px;">
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px;">
+      <div class="highlight-box">
+        <div class="num">09–18</div>
+        <div class="label">เวลาเปิดให้บริการ</div>
+      </div>
+      <div class="highlight-box">
+        <div class="num">จ.–ส.</div>
+        <div class="label">วันทำการ (ปิดอาทิตย์)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">📞</div> ติดต่อสอบถาม</div>
+      <div class="phone-cards">
+        <div class="phone-card">
+          <a href="tel:0813811247" style="text-decoration:none; color:inherit;">
+            <div class="num">081-381-1247</div>
+            <div class="lbl">สายหลัก</div>
+          </a>
+        </div>
+        <div class="phone-card">
+          <a href="tel:0866262802" style="text-decoration:none; color:inherit;">
+            <div class="num">086-626-2802</div>
+            <div class="lbl">สายสำรอง</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">📋</div> ขั้นตอนการจองคิว</div>
+      <div class="info-row">
+        <div class="info-icon">1️⃣</div>
+        <div class="info-text">กรอกข้อมูลรถและ<strong>อาการที่ต้องการซ่อม</strong></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">2️⃣</div>
+        <div class="info-text">เลือก<strong>วันและเวลา</strong>ที่ว่างตามระบบ</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">3️⃣</div>
+        <div class="info-text">ยืนยันการจอง — ระบบ<strong>บันทึกทันที</strong>ไม่ต้องรอ</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">4️⃣</div>
+        <div class="info-text">นำรถมาถึงอู่<strong>ตรงเวลานัด</strong> ไม่ต้องรอคิว</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">🔧</div> งานบริการหลัก</div>
+      <div class="info-row"><div class="info-icon">⚙️</div><div class="info-text">เปลี่ยนถ่ายน้ำมันเครื่อง / ฟิลเตอร์</div></div>
+      <div class="info-row"><div class="info-icon">🛞</div><div class="info-text">ระบบเบรก, ช่วงล่าง, ช็อคอัพ</div></div>
+      <div class="info-row"><div class="info-icon">⚡</div><div class="info-text">ระบบไฟฟ้า, แบตเตอรี่</div></div>
+      <div class="info-row"><div class="info-icon">❄️</div><div class="info-text">ล้างแอร์, เติมน้ำยาแอร์</div></div>
+      <div class="info-row"><div class="info-icon">🔩</div><div class="info-text">ซ่อมเครื่องยนต์, เปลี่ยนอะไหล่</div></div>
+    </div>
+
+  </div>
+</div><!-- /panel -->
+</div><!-- /wrap -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────
+// เปลี่ยน URL นี้ให้ตรงกับ Backend ที่ deploy
+const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3001/api'
+  : 'https://nt-service-backend-production.up.railway.app'; // ← เปลี่ยนตรงนี้หลัง deploy
+
+// ─── STATE ───────────────────────────────────────────────
+let selectedTime = null;
+
+// ─── TABS ───────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── SLOTS ───────────────────────────────────────────────
+async function loadSlots() {
+  const date = document.getElementById('f-date').value;
+  if (!date) return;
+
+  // Block Sundays
+  const d = new Date(date);
+  if (d.getDay() === 0) {
+    showToast('ปิดทำการวันอาทิตย์ กรุณาเลือกวันอื่น', 'error');
+    document.getElementById('f-date').value = '';
+    document.getElementById('slot-area').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('slot-area').style.display = 'block';
+  document.getElementById('slots').innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;padding:8px 0;">กำลังโหลด…</div>';
+  selectedTime = null;
+  updateSteps(1);
+
+  try {
+    const res = await fetch(`${API}/slots?date=${date}`);
+    const data = await res.json();
+    renderSlots(data);
+  } catch {
+    // Fallback: show all slots available
+    const all = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+    renderSlots(all.map(t => ({ time: t, available: true })));
+    showToast('ไม่สามารถเชื่อมต่อ Server — แสดงช่องว่างทั้งหมด', 'error');
+  }
+}
+
+function renderSlots(slots) {
+  const labels = { '09:00':'เช้า','10:00':'เช้า','11:00':'เช้า','12:00':'เที่ยง','13:00':'บ่าย','14:00':'บ่าย','15:00':'บ่าย','16:00':'บ่าย','17:00':'เย็น' };
+  document.getElementById('slots').innerHTML = slots.map(s => `
+    <div class="slot ${s.available ? '' : 'taken'}" onclick="${s.available ? `selectSlot(this, '${s.time}')` : ''}">
+      ${s.time}
+      <div class="slot-label">${s.available ? labels[s.time] : 'เต็ม'}</div>
+    </div>
+  `).join('');
+}
+
+function selectSlot(el, time) {
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime = time;
+  updateSteps(2);
+}
+
+// ─── STEPS ───────────────────────────────────────────────
+function updateSteps(current) {
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('step' + i);
+    el.classList.remove('active', 'done');
+    if (i < current) el.classList.add('done');
+    else if (i === current) el.classList.add('active');
+  }
+}
+
+// ─── SUBMIT ───────────────────────────────────────────────
+async function submitBooking() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const plate = document.getElementById('f-plate').value.trim();
+  const service = document.getElementById('f-service').value;
+  const date = document.getElementById('f-date').value;
+  const brand = document.getElementById('f-brand').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+
+  if (!name || !phone || !plate || !service || !date || !selectedTime) {
+    showToast('กรุณากรอกข้อมูลให้ครบและเลือกเวลา', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btn-sub');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก…';
+
+  try {
+    const res = await fetch(`${API}/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer_name: name,
+        phone,
+        license_plate: plate,
+        car_brand: brand,
+        service_type: service,
+        problem_description: desc,
+        booking_date: date,
+        booking_time: selectedTime
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'เกิดข้อผิดพลาด');
+
+    updateSteps(3);
+    showSuccess(data);
+  } catch (err) {
+    showToast(err.message, 'error');
+    btn.disabled = false;
+    btn.textContent = 'ยืนยันการจองคิว →';
+  }
+}
+
+function showSuccess(booking) {
+  document.getElementById('form-card').style.display = 'none';
+  const box = document.getElementById('success-box');
+  box.classList.add('show');
+  document.getElementById('booking-ref').textContent = 'NT-' + String(booking.id).padStart(4, '0');
+  const thDate = new Date(booking.booking_date).toLocaleDateString('th-TH', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('booking-detail').textContent = `${thDate} เวลา ${booking.booking_time} น.`;
+}
+
+function resetForm() {
+  document.getElementById('form-card').style.display = 'block';
+  document.getElementById('success-box').classList.remove('show');
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-plate').value = '';
+  document.getElementById('f-brand').value = '';
+  document.getElementById('f-service').value = '';
+  document.getElementById('f-date').value = '';
+  document.getElementById('f-desc').value = '';
+  document.getElementById('slot-area').style.display = 'none';
+  document.getElementById('slots').innerHTML = '';
+  document.getElementById('btn-sub').disabled = false;
+  document.getElementById('btn-sub').textContent = 'ยืนยันการจองคิว →';
+  selectedTime = null;
+  updateSteps(1);
+}
+
+// ─── TOAST ───────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = (type === 'success' ? '✓ ' : '✕ ') + msg;
+  t.className = 'show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 3500);
+}
+
+// ─── INIT: set min date to today ───────────────────────────
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('f-date').min = today;
+</script>
+</body>
+</html>
